@@ -82,6 +82,11 @@ window.addEventListener('beforeunload',e=>{if(dirty||!$('baseEdit').classList.co
 (async function(){
  const status=document.getElementById('pwaStatus');
  if(!window.isSecureContext||!('serviceWorker' in navigator)){status.textContent='オフライン機能を使うにはHTTPSで公開したページを開いてください。';return;}
- try{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;status.textContent='オフライン利用準備完了';}catch(e){status.textContent='オフライン準備に失敗しました。オンラインで再度開いてください。';}
+ try{
+ const sw=navigator.serviceWorker;
+ if(sw.controller){status.textContent='Ver.3.1 / オフライン利用準備完了';return;}
+ if(navigator.onLine===false){status.textContent='Ver.3.1 / オフライン：端末内データは利用できます';return;}
+ await sw.register('./sw.js');await sw.ready;status.textContent='Ver.3.1 / オフライン利用準備完了';
+ }catch(e){status.textContent='Ver.3.1 / オフライン準備に失敗しました。オンラインで再度開いてください。';}
 })();
 </script></body></html>
